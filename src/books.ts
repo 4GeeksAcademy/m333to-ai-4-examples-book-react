@@ -1,7 +1,5 @@
-const resp = {
-    "books": [
-        {
-  "books": [
+const resp: BookResp = {
+  books: [
     {
       "isbn13": "978-0-380-72940-1",
       "is_awesome": true,
@@ -231,9 +229,8 @@ const resp = {
       "have_read": false
     }
   ],
-  "count": 19
-}
-    ]
-}
+  count: 19,
+};
+
 
 export default resp;
