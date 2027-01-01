@@ -6,7 +6,7 @@ interface LibraryCardProps {
 
 }
 
-const LibraryCard = ({ book }: LibraryCardProps) =>{
+const LibraryCard = ({ book }: LibraryCardProps) =>{    
 
     return (
         <article className = "library-card">
