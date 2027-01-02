@@ -3,6 +3,8 @@
 // danger - red
 // info - lighter background
 
+import "./Alert.css";
+import {useState} from "react";
 
 type SeverityType = "success" | "warning" | "danger" | "info" | "undefined"
 
@@ -11,6 +13,7 @@ interface AlertData {
     body?: string;
     severity?: SeverityType;
 }
+
 
 
 function Alert({
@@ -35,14 +38,19 @@ const severityColors = (severity: SeverityType = undefined): string =>{
         return "some sensible default classes";
 };
 
+const [display, setDisplay] = useState(true);
+
 //this is where the visible part of the component is
     return(
         <section 
             className = {
-            `px-3 py-1 border-solid border-2 border rounded-lg mb-2 ${severityColors(severity)}`
-            }>
->            <h3 className="text-xl font-bold italic">{title}</h3>
+            `alert-grid px-3 py-1 pb-2 border-solid border-2 rounded-lg mb-2 ${severityColors(severity)} ${display ? "grid" : "hidden"}`}
+             >
+            <h3 className="text-xl font-bold italic">{title}</h3>
             <p className ="italic text-sm">{body} </p>
+            <div className="cursor-pointer" onClick = {() => setDisplay(false)}> 
+                X
+            </div>
         </section>
     );
 }
